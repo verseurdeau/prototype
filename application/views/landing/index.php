@@ -46,7 +46,7 @@
       width: 90%;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     }
-    
+
     .modal-header {
       padding: 20px 24px;
       border-bottom: 1px solid #e5e7eb;
@@ -203,26 +203,44 @@
       border: 2px solid #0D6FB4;
       box-shadow: 0 28px 60px rgba(11, 99, 165, 0.12);
     }
-    
-    /* Responsive logo */
+
     .logo-img {
-      height: 165px;
+      display: block;
+      height: 110px; 
+      width: auto;
+      object-fit: contain;
+      transform: scale(1.6); /* visual enlargement without affecting layout box */
+      transform-origin: left center;
+      transition: transform 120ms ease;
     }
-    
+
     @media (max-width: 768px) {
       .logo-img {
-        height: 60px;
+        height: 44px;
+        transform: scale(1.25);
       }
+    }
+    
+    .site-header {
+      height: 64px;
+    }
+
+    .site-header .container {
+      height: 100%;
+      padding-top: 0;
+      padding-bottom: 0;
+      display: flex;
+      align-items: center;
     }
   </style>
 </head>
 <body>
   <!-- Header -->
-  <header class="bg-white border-b border-blue-50">
-    <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+  <header class="bg-white border-b border-blue-50 site-header">
+    <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
       <a class="logo flex items-center gap-2" aria-label="Presence.ID">
         <?php
-          $logo_path = 'assets/logo2.png';
+          $logo_path = 'assets/logopres.png';
           if (file_exists(FCPATH . $logo_path) || file_exists($logo_path)) {
             $src = $logo_path;
             echo '<img src="' . $src . '" alt="Presence.ID" class="logo-img" />';
@@ -241,8 +259,8 @@
       </nav>
       
       <div class="flex items-center space-x-4">
-        <a href="<?= base_url('auth/login'); ?>" class="text-blue-600 font-medium hover:text-blue-700 transition text-sm">Masuk</a>
-        <a href="<?= base_url('auth/register'); ?>" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition text-sm">
+        <a href="<?= base_url('auth/login'); ?>" class="text-[#0D6FB4] font-medium hover:text-[#0D6FB4] transition text-sm">Masuk</a>
+        <a href="<?= base_url('auth/register'); ?>" class="bg-[#0D6FB4] text-white px-4 py-2 rounded-lg shadow hover:bg-[#0B5F9A] transition text-sm">
           Daftar
         </a>
       </div>
@@ -270,10 +288,10 @@
     <div class="container mx-auto px-4 md:px-6">
       <div class="max-w-4xl mx-auto text-center">
         <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6">
-          Presensi Siswa Jadi <span class="text-blue-600">Lebih Mudah</span><br class="hidden md:block"/> dengan QR Code
+          Presensi Siswa Jadi <span class="text-[#0D6FB4]">Lebih Mudah</span><br class="hidden md:block"/> dengan QR Code
         </h1>
         <p class="text-gray-600 text-base md:text-lg mb-8 md:mb-10 max-w-3xl mx-auto">
-          Sistem presensi digital berbasis QR Code yang memudahkan sekolah mengelola kehadiran siswa secara real-time, akurat, dan efisien.
+          Platform presensi digital berbasis QR Code yang memudahkan sekolah mengelola kehadiran siswa secara real-time, akurat, dan efisien.
         </p>
         
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8 md:mb-10">
@@ -399,8 +417,8 @@
     <div class="container mx-auto px-4 md:px-6">
       <div class="text-center mb-12 md:mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          Solusi <span class="text-blue-600">Presensi</span> Anti Ribet<br>
-          Harga Nggak Bikin <span class="text-blue-600">Nyesek</span>
+          Solusi <span class="text-[#0D6FB4]">Presensi</span> Anti Ribet<br>
+          Harga Nggak Bikin <span class="text-[#0D6FB4]">Nyesek</span>
         </h2>
         <p class="text-gray-600 max-w-2xl mx-auto">
           Pilih paket yang sesuai dengan kebutuhan sekolah Anda
@@ -411,7 +429,7 @@
         <!-- Basic Plan -->
         <div class="plan-card">
           <h3 class="text-xl font-semibold text-gray-900 mb-1">Basic</h3>
-          <p class="text-3xl font-bold text-blue-600 mb-4">FREE</p>
+          <p class="text-3xl font-bold text-[#0D6FB4] mb-4">FREE</p>
           <p class="text-gray-500 mb-6 text-sm">Untuk sekolah dengan 1-7 kelas</p>
           
           <ul class="text-left space-y-3 mb-8">
@@ -430,13 +448,13 @@
         <!-- Pro Plan -->
         <div class="plan-card featured md:transform md:scale-105">
           <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
-            <span class="bg-blue-600 text-white text-xs px-4 py-1 rounded-full font-medium">
+            <span class="bg-[#0D6FB4] text-white text-xs px-4 py-1 rounded-full font-medium">
               Terpopuler
             </span>
           </div>
           
           <h3 class="text-xl font-semibold text-gray-900 mb-1">Pro</h3>
-          <p class="text-3xl font-bold text-blue-600 mb-1">Rp 300K<span class="text-base font-normal text-gray-500">/bulan</span></p>
+          <p class="text-3xl font-bold text-[#0D6FB4] mb-1">Rp 300K<span class="text-base font-normal text-gray-500">/bulan</span></p>
           <p class="text-gray-500 mb-6 text-sm">Untuk sekolah dengan 7-18 kelas</p>
           
           <ul class="text-left space-y-3 mb-8">
@@ -447,7 +465,7 @@
             <li class="flex items-center gap-2 text-gray-700"><span class="text-green-500"><i class="fas fa-check"></i></span> Support Priority</li>
           </ul>
           
-          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition duration-300">
+          <button class="w-full bg-[#0D6FB4] hover:bg-[#0b5f9a] text-white py-3 rounded-lg font-medium transition duration-300">
             Pilih Paket
           </button>
         </div>
@@ -455,7 +473,7 @@
         <!-- Enterprise Plan -->
         <div class="plan-card">
           <h3 class="text-xl font-semibold text-gray-900 mb-1">Enterprise</h3>
-          <p class="text-3xl font-bold text-blue-600 mb-4">CUSTOM</p>
+          <p class="text-3xl font-bold text-[#0D6FB4] mb-4">CUSTOM</p>
           <p class="text-gray-500 mb-6 text-sm">Untuk sekolah besar</p>
           
           <ul class="text-left space-y-3 mb-8">
@@ -475,33 +493,48 @@
   </section>
 
   <!-- Footer -->
-  <footer id="kontak" class="bg-gray-900 text-blue-100 py-12 md:py-16">
-    <div class="container mx-auto px-4 md:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-        <div>
-          <div class="font-semibold text-lg mb-4">Presence.ID</div>
-          <p class="text-blue-200 text-sm md:text-base">
-            Sistem presensi QR Code terdepan untuk sekolah modern di Indonesia.
-          </p>
+  <footer class="bg-[#2B3E65] text-gray-200">
+    <div class="max-w-7xl mx-auto px-6 md:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+        <div class="md:col-span-2">
+          <h4 class="text-white font-semibold mb-3">Presence.ID</h4>
+          <p class="text-gray-300 text-sm max-w-md">Sistem presensi QR Code terdepan untuk sekolah modern di Indonesia.</p>
         </div>
-        
+
         <div>
-          <div class="font-semibold text-lg mb-4">Produk</div>
-          <div class="text-blue-200 text-sm md:text-base space-y-1">
-            <div>Fitur</div>
-            <div>Harga</div>
-            <div>Demo</div>
+          <h5 class="text-white font-semibold mb-3">Produk</h5>
+          <ul class="text-gray-300 text-sm space-y-2">
+            <li>Fitur</li>
+            <li>Harga</li>
+            <li>Demo</li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-white font-semibold mb-3">Dukungan</h5>
+          <ul class="text-gray-300 text-sm space-y-2">
+            <li>Bantuan</li>
+            <li>Dokumentasi</li>
+            <li>Kontak</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col md:items-end">
+          <div>
+            <h5 class="text-white font-semibold mb-3">Kontak</h5>
+            <div class="text-gray-300 text-sm space-y-2 mb-4">
+              <div class="flex items-center gap-3"><i class="bi bi-envelope-fill"></i><span>info@presence.id</span></div>
+              <div class="flex items-center gap-3"><i class="bi bi-telephone-fill"></i><span>+62 21 1234 5678</span></div>
+              <div class="flex items-center gap-3"><i class="bi bi-geo-alt-fill"></i><span>Yogyakarta, Indonesia</span></div>
+            </div>
           </div>
+
+          <!-- Ikuti Kami block removed per request -->
         </div>
-        
-        <div>
-          <div class="font-semibold text-lg mb-4">Kontak</div>
-          <div class="text-blue-200 text-sm md:text-base space-y-1">
-            <div>info@presence.id</div>
-            <div>+62 21 1234 5678</div>
-            <div>Yogyakarta, Indonesia</div>
-          </div>
-        </div>
+      </div>
+
+      <div class="border-t border-[#223142] mt-8 pt-6">
+        <p class="text-center text-gray-400 text-sm">© 2024 Presence.ID. Semua hak dilindungi.</p>
       </div>
     </div>
   </footer>

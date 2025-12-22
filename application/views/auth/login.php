@@ -48,7 +48,7 @@
             </p>
             
             <!-- Form -->
-            <form action="<?php echo site_url('admin/index'); ?>" method="POST" id="loginForm">
+            <form action="<?php echo site_url('auth/login'); ?>" method="POST" id="loginForm">
                 <!-- Username Field -->
                 <div class="mb-5">
                     <label class="block text-black font-bold text-base mb-2 ml-9">Username</label>

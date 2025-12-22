@@ -53,9 +53,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 // $route['register/proses'] = 'auth/proses_register';
 // $route['register'] = 'auth/register';
 // $route['register/store'] = 'auth/store';
+
 $route['register'] = 'register/index';
 $route['register/process'] = 'register/process';
 $route['auth/login'] = 'auth/login';
+$route['admin/siswa'] = 'admin/siswa/index';
 $route['default_controller'] = 'home';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+

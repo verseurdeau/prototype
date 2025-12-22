@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class School_model extends CI_Model {
+class Sekolah_model extends CI_Model {
 
     public function __construct() {
         parent::__construct();
@@ -16,7 +16,15 @@ class School_model extends CI_Model {
         return $this->db->insert_id();
     }
 
-    public function get_school_by_id($id) {
-        return $this->db->get_where('sekolah', ['sekolah_id' => $id])->row();
+    public function get_sekolah_by_id($sekolah_id)
+{
+    return $this->db
+        ->where('sekolah_id', $sekolah_id)
+        ->get('sekolah')
+        ->row();
+}
+    public function get_sekolah()
+    {
+        return $this->db->get('sekolah')->result();
     }
 }
