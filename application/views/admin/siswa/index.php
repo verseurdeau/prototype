@@ -54,7 +54,7 @@
                     <td class="border px-3 py-2"><?= $no++ ?></td>
                     <td class="border px-3 py-2"><?= $s->nama_siswa ?></td>
                     <td class="border px-3 py-2"><?= $s->nis ?></td>
-                    <td class="border px-3 py-2"><?= $s->kelas ?></td>
+                    <td class="border px-3 py-2"><?= $s->nama_kelas ?></td>
                     <td class="border px-3 py-2"><?= $s->no_telp ?></td>
                 </tr>
                 <?php endforeach; ?>

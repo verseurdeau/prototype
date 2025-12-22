@@ -13,32 +13,35 @@
 
     <div class="bg-blue-50 text-blue-700 p-4 rounded mb-5">
         <p class="font-semibold mb-2">Format CSV wajib:</p>
-        <pre class="text-sm">nama_siswa,nis,kelas,no_telp</pre>
-        <pre class="text-sm">Budi,123456,10 IPA 1,628123456789</pre>
+        <pre class="text-sm">nama_siswa,nis,no_telp</pre>
+        <pre class="text-sm">Budi,123456,628123456789</pre>
     </div>
 
-    <form action="<?= base_url('admin/siswa/import'); ?>" 
-          method="POST" 
-          enctype="multipart/form-data">
+    <form action="<?= base_url('admin/siswa/import'); ?>" method="POST" enctype="multipart/form-data">
 
-        <div class="mb-4">
-            <label class="block font-semibold mb-2">File CSV</label>
-            <input type="file" name="file_siswa" accept=".csv"
-                   required
-                   class="w-full border px-3 py-2 rounded">
-        </div>
+    <div class="mb-4">
+        <label class="block font-semibold mb-1">Pilih Kelas</label>
+        <select name="kelas_id" required class="w-full border px-3 py-2 rounded">
+            <option value="">-- Pilih Kelas --</option>
+            <?php foreach ($kelas as $k): ?>
+                <option value="<?= $k->kelas_id ?>">
+                    <?= $k->nama_kelas ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
 
-        <div class="flex justify-between">
-            <a href="<?= base_url('admin/siswa'); ?>" class="text-gray-600">
-                ← Kembali
-            </a>
-            <button type="submit"
-                    class="bg-green-600 text-white px-5 py-2 rounded">
-                Import
-            </button>
-        </div>
+    <div class="mb-4">
+        <label class="block font-semibold mb-1">File CSV</label>
+        <input type="file" name="file_siswa" accept=".csv" required>
+    </div>
 
-    </form>
+    <button class="bg-green-600 text-white px-5 py-2 rounded">
+        Import Siswa
+    </button>
+
+</form>
+
 
 </div>
 

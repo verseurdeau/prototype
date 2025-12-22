@@ -36,6 +36,9 @@ $s = $sekolah;
         <a href="<?= base_url('admin/jadwal'); ?>" class="flex items-center px-6 py-3 hover:bg-blue-700 transition">
             <i class="fas fa-user-graduate w-5 mr-3"></i> Kelola Jadwal
         </a>
+        <a href="<?= base_url('admin/kelas'); ?>" class="flex items-center px-6 py-3 hover:bg-blue-700 transition">
+            <i class="fas fa-user-graduate w-5 mr-3"></i> Kelola Kelas
+        </a>
     </nav>
 
     <div class="absolute bottom-0 w-64 p-6 border-t border-blue-700">

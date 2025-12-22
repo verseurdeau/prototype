@@ -21,10 +21,7 @@ class Siswa extends CI_Controller {
 
         $sekolah_id = $this->session->userdata('sekolah_id');
 
-        $data['siswa'] = $this->db
-            ->where('sekolah_id', $sekolah_id)
-            ->get('siswa')
-            ->result();
+        $data['siswa'] = $this->db->select('siswa.*, kelas.nama_kelas')->from('siswa')->join('kelas', 'kelas.kelas_id = siswa.kelas_id')->where('siswa.sekolah_id', $sekolah_id)->order_by('kelas.nama_kelas', 'ASC')->get()->result();
 
         $this->load->view('admin/siswa/index', $data);
     }
@@ -38,7 +35,12 @@ class Siswa extends CI_Controller {
             redirect('auth/login');
         }
 
-        $this->load->view('admin/siswa/tambah');
+        $data['kelas'] = $this->db
+            ->where('sekolah_id', $this->session->userdata('sekolah_id'))
+            ->get('kelas')
+            ->result();
+
+        $this->load->view('admin/siswa/tambah', $data);
     }
 
     // ======================================
@@ -52,7 +54,7 @@ class Siswa extends CI_Controller {
 
         $this->form_validation->set_rules('nama_siswa','Nama Siswa','required');
         $this->form_validation->set_rules('nis','NIS','required');
-        $this->form_validation->set_rules('kelas','Kelas','required');
+        $this->form_validation->set_rules('kelas_id','Kelas','required');
         $this->form_validation->set_rules('no_telp','No Telp','required');
 
         if ($this->form_validation->run() === FALSE) {
@@ -61,7 +63,7 @@ class Siswa extends CI_Controller {
         }
 
         $sekolah_id = $this->session->userdata('sekolah_id');
-        $username  = $this->input->post('nis', true);
+        $username   = $this->input->post('nis', true);
         $password_plain = substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 8);
 
         $this->db->trans_start();
@@ -79,7 +81,7 @@ class Siswa extends CI_Controller {
         $this->db->insert('siswa', [
             'nama_siswa' => $this->input->post('nama_siswa', true),
             'nis'        => $username,
-            'kelas'      => $this->input->post('kelas', true),
+            'kelas_id'   => $this->input->post('kelas_id'),
             'no_telp'    => $this->input->post('no_telp', true),
             'sekolah_id' => $sekolah_id,
             'user_id'    => $user_id
@@ -107,7 +109,12 @@ class Siswa extends CI_Controller {
             redirect('auth/login');
         }
 
-        $this->load->view('admin/siswa/upload');
+        $data['kelas'] = $this->db
+            ->where('sekolah_id', $this->session->userdata('sekolah_id'))
+            ->get('kelas')
+            ->result();
+
+        $this->load->view('admin/siswa/upload', $data);
     }
 
     // ======================================
@@ -120,9 +127,10 @@ class Siswa extends CI_Controller {
         }
 
         $sekolah_id = $this->session->userdata('sekolah_id');
+        $kelas_id   = $this->input->post('kelas_id');
         $file = $_FILES['file_siswa']['tmp_name'];
 
-        if (!$file) {
+        if (!$file || !$kelas_id) {
             redirect('admin/siswa');
         }
 
@@ -135,8 +143,7 @@ class Siswa extends CI_Controller {
 
             $nama_siswa = trim($row[0]);
             $nis        = trim($row[1]);
-            $kelas      = trim($row[2]);
-            $no_telp    = trim($row[3]);
+            $no_telp    = trim($row[2]);
 
             $username = $nis;
             $password_plain = substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 8);
@@ -154,13 +161,12 @@ class Siswa extends CI_Controller {
             $this->db->insert('siswa', [
                 'nama_siswa' => $nama_siswa,
                 'nis'        => $username,
-                'kelas'      => $kelas,
+                'kelas_id'   => $kelas_id,
                 'no_telp'    => $no_telp,
                 'sekolah_id' => $sekolah_id,
                 'user_id'    => $user_id
             ]);
 
-            // WA
             $this->kirim_whatsapp($no_telp, $username, $password_plain);
         }
 
@@ -176,14 +182,12 @@ class Siswa extends CI_Controller {
     // ======================================
     private function kirim_whatsapp($no_telp, $username, $password)
     {
-        $token = "ywdWdwPVCmziz3nEG7jyHhcpjSbBGx";
+        $token = $this->config->item('fonnte_token');
 
         $pesan = "🎓 *Akun Siswa*\n\n"
                . "Username: *{$username}*\n"
                . "Password: *{$password}*\n\n"
                . "Silakan login & ganti password.";
-
-        $token = $this->config->item('fonnte_token');
 
         $curl = curl_init();
         curl_setopt_array($curl, [
